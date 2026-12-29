@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ahed-site.ahed-sarkel.workers.dev/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ahed-site.ahed-sarkel.workers.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahed-site.ahed-sarkel.workers.dev/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahed-site.ahed-sarkel.workers.dev/" />
+    <image:image>
+      <image:loc>https://ahed-site.ahed-sarkel.workers.dev/assets/Senseye_logo_horizontal_color.png</image:loc>
+      <image:title>SenSEyE Syria — Low Current Systems &amp; Smart Solutions</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahed-site.ahed-sarkel.workers.dev/assets/founder.webp</image:loc>
+      <image:title>م. عهد سركل — Ahed Sarkel, Founder of SenSEyE Syria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahed-site.ahed-sarkel.workers.dev/assets/lion.webp</image:loc>
+      <image:title>SenSEyE Syria Brand Emblem</image:title>
+    </image:image>
+  </url>
+</urlset>

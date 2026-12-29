@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+
+# Primary Sitemap
+Sitemap: https://ahed-site.ahed-sarkel.workers.dev/sitemap.xml

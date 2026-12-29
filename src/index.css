@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Sansation";
+  src: url("/assets/Sansation_Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sansation";
+  src: url("/assets/Sansation_Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --navy: #0a2540;
+  --navy-deep: #061a2b;
+  --green: #1faf74;
+  --green-dark: #15945f;
+  --gold: #c9a24b;
+  --ice: #f2f7fb;
+  --ocean: #14508c;
+  --ink: #182a3a;
+  --muted: #647587;
+  --line: #e3ebf1;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
+}
+
+body {
+  margin: 0;
+  background-color: #f7fafc;
+  color: var(--ink);
+  font-family: "Cairo", "Sansation", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-en {
+  font-family: "Sansation", "Cairo", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.senseye-hero-bg {
+  background-color: #0a2540;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(31, 175, 116, 0.22), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(201, 162, 75, 0.14), transparent 38%),
+    linear-gradient(125deg, rgba(6, 26, 43, 0.92), rgba(10, 37, 64, 0.88)),
+    url("/assets/Senseye_pattern_dark_seamless_tile_560.png");
+  background-size: auto, auto, auto, 420px;
+}
+
+.senseye-tender-bg {
+  background-color: #0a2540;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(31, 175, 116, 0.2), transparent 45%),
+    linear-gradient(135deg, rgba(10, 37, 64, 0.96), rgba(6, 26, 43, 0.95)),
+    url("/assets/Senseye_pattern_dark_seamless_tile_560.png");
+  background-size: auto, auto, 380px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #eef4f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #bfd0de;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94aec2;
+}
+
+/* Print layout for BOQ / Price Quotation */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-boq,
+  #printable-boq * {
+    visibility: visible;
+  }
+  #printable-boq {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0a2540 !important;
+    padding: 24px !important;
+    display: block !important;
+  }
+}
