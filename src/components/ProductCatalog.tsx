@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { MACRO_GROUPS } from "../config/siteConfig";
 import { formatSypValue } from "../services/dataService";
+import { parseQuery, scoreProduct } from "../utils/smartSearch";
 import {
   CatalogSyncStatus,
   CurrencyMode,
@@ -280,12 +281,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
 
   // Tokenized multi-keyword filtering & sorting
   const filteredProducts = useMemo(() => {
-    const tokens = searchQuery
-      .trim()
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(Boolean);
-
+        const parsedQuery = parseQuery(searchQuery);
+    const scores = new Map<string, number>();
     const activeMacro = MACRO_GROUPS.find((g) => g.id === selectedGroup);
     const allowedCategories =
       activeMacro && activeMacro.categories.length > 0
@@ -303,20 +300,10 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
       }
       if (onlyDatasheet && !p.datasheet) return false;
 
-      if (tokens.length > 0) {
-        const haystack = [
-          p.brand,
-          p.model,
-          p.description,
-          p.specs,
-          p.category,
-          p.note,
-        ]
-          .join(" ")
-          .toLowerCase();
-        for (const token of tokens) {
-          if (!haystack.includes(token)) return false;
-        }
+            if (parsedQuery.length > 0) {
+        const score = scoreProduct(p, parsedQuery);
+        if (score === 0) return false;
+        scores.set(p.id, score);
       }
       return true;
     });
@@ -336,6 +323,12 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
     }
     if (sortBy === "brand") {
       return [...result].sort((a, b) => a.brand.localeCompare(b.brand));
+    }
+    // لما يكون في بحث والترتيب افتراضي: الأكثر صلة أولاً
+    if (parsedQuery.length > 0) {
+      return [...result].sort(
+        (a, b) => (scores.get(b.id) || 0) - (scores.get(a.id) || 0)
+      );
     }
     return result;
   }, [
