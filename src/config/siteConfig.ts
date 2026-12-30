@@ -33,6 +33,7 @@ export const SITE_CONFIG = {
     "ZOTAC",
     "UBIQUITI",
     "MikroTik",
+	"smartrack",
   ],
 } as const;
 
@@ -101,6 +102,12 @@ export const MACRO_GROUPS: MacroGroup[] = [
       "ASUS",
       "الكمبيوتر وملحقاته",
     ],
+  },
+    {
+    id: "tracking",
+    labelAr: "تتبع المركبات SmarTrack",
+    labelEn: "SmarTrack Vehicle Tracking",
+    categories: ["smartrack"],
   },
 ];
 
