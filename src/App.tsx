@@ -24,6 +24,7 @@ import { RateBar } from "./components/RateBar";
 import { Hero } from "./components/Hero";
 import { SolutionsAndTenders } from "./components/SolutionsAndTenders";
 import { ProductCatalog } from "./components/ProductCatalog";
+import { SmartrackSection } from "./components/SmartrackSection";
 import { ProductModal } from "./components/ProductModal";
 import { CompareModal } from "./components/CompareModal";
 import { CartDrawer } from "./components/CartDrawer";
@@ -390,6 +391,15 @@ export function App() {
           cartQuantities={cartQuantities}
           compareIds={compareIds}
           onToggleCompare={handleToggleCompare}
+        />
+		        <SmartrackSection
+          products={products}
+          lang={lang}
+          activeRate={rateState.activeRate}
+          currencyMode={currencyMode}
+          onOpenProduct={(product) => setActiveProduct(product)}
+          onAddToCart={handleAddToCart}
+          onShowAllDevices={() => handleQuickJumpGroup("tracking")}
         />
 
         <FounderAndContact
