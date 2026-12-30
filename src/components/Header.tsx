@@ -41,6 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
     { href: "#estimator", label: isAr ? "مصمم المشاريع" : "System Estimator" },
     { href: "#ten", label: isAr ? "المناقصات" : "Tenders" },
     { href: "#products", label: isAr ? "المنتجات" : "Catalog" },
+    { href: "#smartrack", label: "SmarTrack" },
     { href: "#founder", label: isAr ? "عن SenSEyE" : "About" },
     { href: "#contact", label: isAr ? "تواصل" : "Contact" },
   ];
